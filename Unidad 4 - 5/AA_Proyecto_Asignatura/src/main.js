@@ -8,10 +8,14 @@ import { crearMicrocontroladores } from './microcontroladores.js';
 import { iniciarNavegacion } from './navegacion.js';
 import { crearRecepcion } from './recepcion.js';
 import { crearRobotica } from './robotica.js';
+import { escena } from './motor.js';
+import { agruparPiezasEstaticas } from './rendimiento.js';
 import './style.css';
 
 // 1. Construcción del taller.
 crearEscenario();
+// La estructura arquitectónica es fija: se agrupa por material.
+agruparPiezasEstaticas(escena, escena.children.slice());
 prepararAreas();
 
 // 2. Construcción de las cinco prácticas.
