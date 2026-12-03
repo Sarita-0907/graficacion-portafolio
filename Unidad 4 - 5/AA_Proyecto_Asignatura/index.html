@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NEXLAB 3D | Taller virtual</title>
+</head>
+
+<body><canvas id="MiMundo" aria-label="Lienzo Canvas del taller tridimensional"></canvas>
+    <header>
+        <div class="brand"><span class="brand-icon">N</span>
+            <div><strong>NEXLAB<span> 3D</span></strong><small>LABORATORIO DE INGENIERÍA</small></div>
+        </div>
+        <div class="status" aria-live="polite"><span id="zone">Recepción</span></div>
+        <div class="tools"><button id="home" title="Volver a recepción">Inicio</button><button id="view"
+                title="Cambiar perspectiva (V)">Primera persona</button><button id="tour" class="primary">Recorrido
+                guiado</button></div>
+    </header>
+    <nav id="nav" class="collapsed">
+        <div class="eyebrow">PLANO DE VISITA</div>
+        <div id="rooms"></div>
+        <div class="map">
+            <div id="maprooms"></div><span id="player"></span><small>ENTRADA</small>
+        </div>
+        <div id="assets" hidden>Cargando recursos…</div>
+    </nav><button id="navToggle" class="navtoggle">☰ Plano</button>
+    <div id="crosshair">+</div>
+    <div id="hint" hidden></div>
+    <div id="proximity" hidden>
+        <div class="eyebrow" id="proxTitle"></div>
+        <div class="proxLine"><b>Clic / E</b><span id="proxClick"></span></div>
+        <div class="proxLine"><b>Doble clic / F</b><span id="proxDouble"></span></div><small id="proxExtra">LED: H /
+            rojo · 9 / morado · 0 / blanco</small>
+    </div>
+    <aside id="info" hidden>
+        <div class="eyebrow" id="label"></div><button id="close" class="close" aria-label="Cerrar">×</button>
+        <h2 id="title"></h2>
+        <p id="desc"></p>
+        <div id="metrics"></div>
+        <div id="gestures">
+            <div><b>CLIC / E</b><span id="singleText"></span></div>
+            <div><b>DOBLE CLIC / F</b><span id="doubleText"></span></div>
+        </div><small id="ledHelp" hidden>LED: H / rojo · 9 / morado · 0 / blanco</small>
+        <p id="result" aria-live="polite"></p>
+    </aside>
+    <footer><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd>
+            Mover</span><span>Arrastra el ratón para mirar</span><span><kbd>E</kbd> / clic · <kbd>F</kbd> / doble
+            clic</span><span><kbd>V</kbd> Cámara</span><span><kbd>ESC</kbd> Detener guía</span><button
+            id="fullscreen">Pantalla completa</button></footer>
+    <div class="touch"><button data-key="KeyW">↑</button>
+        <div><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button>
+        </div>
+    </div>
+    <div id="welcome">
+        <div class="welcome-card">
+            <div class="logos"><img src="./logos/tecnm.png" alt="TecNM"><img src="./logos/isc.png" alt="ISC"><img
+                    src="./logos/itsfcp.png" alt="ITSFCP"></div>
+            <div class="eyebrow bienvenida-tipo">ENTORNO VIRTUAL INTERACTIVO</div>
+            <h1>NEX<span>LAB</span> 3D</h1>
+            <h2>Taller de IoT, Robótica y Sistemas Embebidos</h2>
+            <p>Explora el taller, interactúa con los equipos y descubre cómo funcionan los sistemas inteligentes.</p>
+            <div class="choose-label">ELIGE TU PERSPECTIVA</div>
+            <div class="camera-choices"><button id="firstChoice" class="camera-card selected" aria-pressed="true"><svg
+                        viewBox="0 0 100 60" aria-hidden="true">
+                        <path d="M6 8h88v44H6zM50 22v16M42 30h16" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M7 50l30-15M93 50L63 35M7 9l30 15M93 9L63 24" fill="none" stroke="currentColor"
+                            opacity=".5" />
+                    </svg><strong>Primera persona</strong><small>Explora desde tu propia mirada.</small></button><button
+                    id="thirdChoice" class="camera-card" aria-pressed="false"><svg viewBox="0 0 100 60"
+                        aria-hidden="true">
+                        <path d="M6 8h88v44H6z" fill="none" stroke="currentColor" stroke-width="2" />
+                        <circle cx="50" cy="21" r="7" fill="currentColor" />
+                        <path d="M43 30h14l4 14h-6l-2 8h-6l-2-8h-6z" fill="currentColor" />
+                        <path d="M7 50l30-15M93 50L63 35" fill="none" stroke="currentColor" opacity=".5" />
+                    </svg><strong>Tercera persona</strong><small>Recorre el taller con un personaje.</small></button>
+            </div>
+            <div class="welcome-actions"><button id="start" class="primary">Explorar taller</button><button
+                    id="startTour">Visita guiada</button></div>
+        </div>
+    </div>
+    <div id="error" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
